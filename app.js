@@ -2,8 +2,16 @@ const express = require("express")
 
 const app = express();
 
-app.get("/", (req, res) => {
-  return res.send("hello itc");
+const customMiddleware = (req, res, next) => {
+  console.log("middleware berjalan");
+
+  next();
+}
+
+app.get("/", customMiddleware, (req, res) => {
+  res.json({
+    name: "farhannivta"
+  })
 })
 
 app.get("/about", (req, res) => {
