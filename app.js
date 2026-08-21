@@ -1,37 +1,14 @@
 import express from "express"
+import taskRoutes from "./src/routes/task.route.js"
+import { errorHandler } from "./src/middlewares/error.middleware.js"
 
 const app = express();
 
-const customMiddleware = (req, res, next) => {
-  console.log("middleware berjalan");
+app.use(express.json())
 
-  next();
-}
+app.use("/api/tasks", taskRoutes)
 
-app.get("/", customMiddleware, (req, res) => {
-  res.json({
-    name: "farhannivta"
-  })
-})
-
-app.get("/about", (req, res) => {
-  return res.send("ini halaman about get")
-})
-
-app.get("/users", (req, res) => {
-  const { name, age } = req.query;
-
-  console.log(name);
-  console.log(age);
-
-  return res.send("mengembalikan data user");
-})
-
-app.get("/users/:name", (req, res) => {
-  const name = req.params.name;
-
-  return res.send(`ini data ${name}`)
-})
+app.use(errorHandler)
 
 app.listen(3000, () => {
   console.log("Servernya sudah berjalan di port 3000")
