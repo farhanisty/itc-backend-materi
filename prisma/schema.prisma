@@ -1,0 +1,36 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Task {
+  id          String   @id 
+  title       String 
+  description String? @db.Text
+  status      Status @default(PENDING)
+  priority    Priority?    
+  due_date    DateTime?
+  created_at  DateTime?
+  updated_at  DateTime?
+}
+
+enum Status {
+  COMPLETED
+  PENDING
+  IN_PROGRESS
+}
+
+enum Priority {
+  HIGH
+  MEDIUM
+  LOW
+}

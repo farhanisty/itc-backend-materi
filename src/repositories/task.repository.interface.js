@@ -1,21 +1,45 @@
+import prisma from '../config/prisma.js';
+import { TaskEntity } from '../entities/task.entity.js';
+
 export class TaskRepositoryInterface {
   async findAll() {
-    throw new Error("Method 'findAll()' must be implemented.");
+    const allTasks = await prisma.task.findMany();
+    const allTaskEntities = allTasks.map(task => new TaskEntity(task))
+    return allTaskEntities
+    
   }
 
   async findById(id) {
-    throw new Error("Method 'findById()' must be implemented.");
+    const allTasks = await prisma.task.findUnique({
+      where: { id }
+    });
+    return new TaskEntity(allTasks);
+
   }
 
   async create(taskEntity) {
-    throw new Error("Method 'create()' must be implemented.");
+    const newTask  = await prisma.task.create({ data: taskEntity });
+    const taskEntityClass = new TaskEntity(newTask)
+    return taskEntityClass;
+
   }
 
   async update(id, taskData) {
-    throw new Error("Method 'update()' must be implemented.");
+
+    const allTasks = await prisma.task.update({
+      where: { id },
+      data: taskData
+    });
+    return new TaskEntity(allTasks);
+
+
   }
 
   async delete(id) {
-    throw new Error("Method 'delete()' must be implemented.");
+    const deleteTask = await prisma.task.delete({
+      where: { id },
+    });
+    return true;
+
   }
 }

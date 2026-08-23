@@ -3,10 +3,11 @@ import { FakeTaskRepository } from '../repositories/fake-task.repository.js';
 import { TaskService } from '../services/task.service.js';
 import { TaskController } from '../controllers/task.controller.js';
 import { validateTask, validateUpdateStatus } from '../middlewares/validator.middleware.js';
+import { TaskRepositoryInterface } from '../repositories/task.repository.interface.js';
 
 const router = Router();
 
-const taskRepository = new FakeTaskRepository();
+const taskRepository = new TaskRepositoryInterface();
 const taskService = new TaskService(taskRepository);
 const taskController = new TaskController(taskService);
 
