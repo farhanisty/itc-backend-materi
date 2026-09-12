@@ -12,8 +12,21 @@ datasource db {
   provider = "mysql"
 }
 
+model User {
+  id         String   @id @default(uuid())
+  name       String
+  email      String   @unique
+  password   String
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  tasks      Task[]
+
+  @@map("users")
+}
+
 model Task {
   id          String   @id 
+  user_id     String
   title       String 
   description String? @db.Text
   status      Status @default(PENDING)
@@ -21,6 +34,8 @@ model Task {
   due_date    DateTime?
   created_at  DateTime?
   updated_at  DateTime?
+
+  user        User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
 }
 
 enum Status {
