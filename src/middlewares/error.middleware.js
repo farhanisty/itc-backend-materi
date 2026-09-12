@@ -1,10 +1,22 @@
 export const errorHandler = (err, req, res, next) => {
-  // Ambil statusCode jika ada (misal: 404 dari Service), default ke 500 (Internal Server Error)
   const statusCode = err.statusCode || 500;
-  const message = err.message || 'Internal Server Error';
 
+  // Jika error berasal dari validasi spesifik field (misal: email sudah terdaftar)
+  if (err.field) {
+    return res.status(statusCode).json({
+      status: false,
+      errors: [
+        {
+          field: err.field,
+          message: err.message
+        }
+      ]
+    });
+  }
+
+  // Generic error message
   return res.status(statusCode).json({
     status: false,
-    message: message
+    message: err.message || 'Internal Server Error'
   });
 };

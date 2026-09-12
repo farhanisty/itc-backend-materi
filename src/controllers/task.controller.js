@@ -49,6 +49,18 @@ export class TaskController {
     }
   };
 
+  updateStatus = async (req, res, next) => {
+    try {
+      const userId = req.user.id;
+      const { id } = req.params;
+      const { status } = req.body;
+      const updatedTask = await this.taskService.updateTask(id, userId, { status });
+      return res.status(200).json({ status: true, data: updatedTask });
+    } catch (error) {
+      next(error);
+    }
+  }
+
   delete = async (req, res, next) => {
     try {
       const userId = req.user.id;
